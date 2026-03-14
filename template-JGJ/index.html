@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stopwatch & Timer by JGJ</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.container{
+width:420px;
+max-width:95%;
+background:rgba(0,0,0,0.5);
+padding:30px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+h1{
+text-align:center;
+margin-bottom:15px;
+font-weight:300;
+letter-spacing:1px;
+}
+
+.display{
+font-size:3rem;
+text-align:center;
+margin:20px 0;
+font-weight:bold;
+letter-spacing:2px;
+transition:transform 0.1s ease;
+}
+
+.running{
+transform:scale(1.05);
+}
+
+.controls{
+display:flex;
+gap:10px;
+margin-bottom:15px;
+}
+
+button{
+flex:1;
+padding:10px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:0.9rem;
+background:#00c6ff;
+color:white;
+transition:all .2s;
+}
+
+button:hover{
+background:#0072ff;
+}
+
+button.secondary{
+background:#555;
+}
+
+button.secondary:hover{
+background:#777;
+}
+
+.laps{
+max-height:160px;
+overflow-y:auto;
+background:rgba(255,255,255,0.05);
+border-radius:8px;
+padding:10px;
+font-size:0.9rem;
+}
+
+.lap{
+display:flex;
+justify-content:space-between;
+padding:4px 0;
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.timer-inputs{
+display:flex;
+gap:10px;
+margin-bottom:10px;
+}
+
+.timer-inputs input{
+flex:1;
+padding:8px;
+border:none;
+border-radius:5px;
+text-align:center;
+font-size:1rem;
+}
+
+.section{
+margin-bottom:30px;
+}
+
+#stopSoundBtn{
+display:none;
+background:#ff4d4d;
+}
+
+#stopSoundBtn:hover{
+background:#d93636;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Stopwatch</h1>
+
+<div class="section">
+
+<div id="stopwatchDisplay" class="display">
+00:00:00.000
+</div>
+
+<div class="controls">
+<button id="startStopwatch">Start</button>
+<button id="pauseStopwatch" class="secondary">Pause</button>
+<button id="resetStopwatch" class="secondary">Reset</button>
+<button id="lapBtn">Lap</button>
+</div>
+
+<div id="lapsContainer" class="laps"></div>
+
+</div>
+
+
+<h1>Timer</h1>
+
+<div class="section">
+
+<div class="timer-inputs">
+<input id="minutesInput" type="number" placeholder="Min" min="0">
+<input id="secondsInput" type="number" placeholder="Sec" min="0" max="59">
+</div>
+
+<div id="timerDisplay" class="display">
+00:00
+</div>
+
+<div class="controls">
+<button id="startTimer">Start</button>
+<button id="pauseTimer" class="secondary">Pause</button>
+<button id="resetTimer" class="secondary">Reset</button>
+</div>
+
+<div class="controls">
+<button id="stopSoundBtn">Stop Sound</button>
+</div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
